@@ -252,7 +252,10 @@ function Start-Stepper {
                 [System.Management.Automation.ErrorCategory]::InvalidData,
                 $statePath
             )
-            $PSCmdlet.ThrowTerminatingError($errorRecord)
+            # throw, not ThrowTerminatingError: that is only statement-terminating
+            # and Windows PowerShell can run on to New-Step and emit misleading
+            # initialization guidance after the actual state error.
+            throw $errorRecord
         }
 
         foreach ($requiredProperty in 'ScriptHash', 'LastCompletedStep', 'Timestamp') {

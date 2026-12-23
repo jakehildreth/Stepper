@@ -689,6 +689,7 @@ Describe 'Start-Stepper script checks' -Tag 'Integration' {
 
                 $result.ExitCode | Should -Not -Be 0
                 $result.Output | Should -Match 'not present in the final step inventory'
+                $result.Output | Should -Not -Match 'Start-Stepper has not run'
                 $markerPath | Should -Not -Exist
             }
         }
